@@ -9,9 +9,8 @@ Crawl-delay: 1
 # Sitemaps (for all search engines)
 Sitemap: https://blog.justcloud.pl/sitemap.xml
 
-# Disallow search results and filter pages
-Disallow: /search
-Disallow: /*?*
+# Allow query URLs and search pages so crawlers can read canonical/noindex.
+# Exclude internal build and dependency directories.
 Disallow: /.docusaurus/
 Disallow: /node_modules/
 
@@ -30,33 +29,7 @@ Allow: /img/logo.png
 Allow: /img/logo.svg
 Allow: /img/justcloud-social-card.png
 
-# Google-specific rules
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 0
-
-User-agent: Googlebot-Image
-Allow: /img/
-Allow: /assets/
-
-User-agent: Googlebot-News
-Allow: /
-
-# Bing-specific rules (IMPORTANT for Bing SEO!)
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
-
-User-agent: BingPreview
-Allow: /
-
-User-agent: msnbot
-Allow: /
-
-User-agent: msnbot-media
-Allow: /img/
-Allow: /assets/
-
+# Google and Bing use the shared rules above.
 # Yahoo (powered by Bing)
 User-agent: Slurp
 Allow: /

@@ -2,7 +2,7 @@
 # Stage 1: Build the application
 FROM node:20-alpine AS builder
 
-ARG DOCUSAURUS_VERSION=3.9.2
+ARG DOCUSAURUS_VERSION=3.10.2
 
 WORKDIR /app
 

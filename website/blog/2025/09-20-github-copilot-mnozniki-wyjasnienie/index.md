@@ -3,6 +3,8 @@ authors:
   - progala
 comments: true
 date: "2025-09-20"
+last_update:
+  date: "2025-10-23T20:31:43+02:00"
 description: "Dowiedz się, co oznaczają mnożniki 1x, 0.33x, 0x w GitHub Copilot. Zrozum, jak działają kredyty i które modele są darmowe, aby efektywnie zarządzać kosztami."
 keywords:
   - GitHub Copilot

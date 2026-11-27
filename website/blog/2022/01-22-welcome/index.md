@@ -1,5 +1,7 @@
 ---
 slug: welcome
+last_update:
+  date: "2025-10-23T20:31:43+02:00"
 title: "Nowa odsłona bloga JustCloud"
 description: "Start nowego bloga o Microsoft Azure i chmurze. Dowiedz się o planach na 2022 rok, nowych aktywnościach w IT community i śledź rozwój JustCloud."
 authors: [progala]

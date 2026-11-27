@@ -17,7 +17,13 @@ const config = {
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
-    v4: true, // Improve compatibility with the upcoming Docusaurus v4
+    // Use explicit last_update dates, never checkout/build timestamps.
+    experimental_vcs: false,
+    // Preserve the 3.9 behavior without opting into new v4 defaults in 3.10.
+    v4: {
+      removeLegacyPostBuildHeadAttribute: true,
+      useCssCascadeLayers: true,
+    },
   },
 
   // Set the production url of your site here
@@ -339,6 +345,8 @@ const config = {
         docs: false,
         blog: {
           showReadingTime: true,
+          // Set last_update.date only for a verified, significant article update.
+          showLastUpdateTime: true,
           blogSidebarCount: 'ALL',
           blogTitle: 'Piotr Rogala - JustCloud.pl Blog · Azure, DevOps & Cloud',
           blogDescription: 'Eksperckie artykuły techniczne o Microsoft Azure, Azure DevOps, automatyzacji, governance, security i best practices dla cloud transformation',
@@ -365,9 +373,10 @@ const config = {
           ],
         },
         sitemap: {
-          changefreq: 'daily',
-          priority: 0.5,
-          ignorePatterns: [],
+          lastmod: 'datetime',
+          changefreq: null,
+          priority: null,
+          ignorePatterns: ['/search'],
           filename: 'sitemap.xml',
         },
       }),
@@ -505,6 +514,18 @@ const config = {
 
   // Additional webpack configuration for hot reload (dev mode only)
   plugins: [
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        createRedirects(existingPath) {
+          // Docusaurus 3.10 fixes author pagination URLs; keep old links working.
+          if (/^\/authors\/[^/]+\/page\/\d+$/.test(existingPath)) {
+            return existingPath.replace(/\/page\/(\d+)$/, '/authors/$1');
+          }
+          return undefined;
+        },
+      },
+    ],
     // './plugins/blog-title-truncate', // Disabled - using wrapper approach instead
     function (context, options) {
       return {

@@ -16,6 +16,7 @@ export default function BlogPostSEO() {
         titleOriginal, // Full title if truncated
         description,
         date,
+        lastUpdatedAt,
         formattedDate,
         tags,
         authors,
@@ -28,6 +29,9 @@ export default function BlogPostSEO() {
 
     const siteUrl = 'https://blog.justcloud.pl';
     const fullUrl = `${siteUrl}${permalink}`;
+    const dateModified = lastUpdatedAt != null
+        ? new Date(lastUpdatedAt).toISOString()
+        : undefined;
     
     // Ensure we always have a valid image URL - fallback to social card
     const imageUrl = frontMatter.image
@@ -97,7 +101,7 @@ export default function BlogPostSEO() {
             }
         ],
         "datePublished": date,
-        "dateModified": frontMatter.last_update?.date || date,
+        "dateModified": dateModified,
         "author": {
             "@type": "Person",
             "name": authorName,
@@ -152,7 +156,7 @@ export default function BlogPostSEO() {
                     "@type": "ListItem",
                     "position": 2,
                     "name": tags.length > 0 ? tags[0].label : "Blog",
-                    "item": tags.length > 0 ? `${siteUrl}/tags/${tags[0].permalink}` : siteUrl
+                    "item": tags.length > 0 ? new URL(tags[0].permalink, siteUrl).href : siteUrl
                 },
                 {
                     "@type": "ListItem",
@@ -223,7 +227,7 @@ export default function BlogPostSEO() {
             <meta name="author" content={authorName} />
             <meta name="publish_date" property="og:publish_date" content={date} />
             <meta property="article:published_time" content={date} />
-            <meta property="article:modified_time" content={frontMatter.last_update?.date || date} />
+            {dateModified && <meta property="article:modified_time" content={dateModified} />}
             <meta property="article:author" content={authorName} />
 
             {/* Tags as article:tag */}

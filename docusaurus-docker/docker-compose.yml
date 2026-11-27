@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        DOCUSAURUS_VERSION: "3.9.2"
+        DOCUSAURUS_VERSION: "3.10.2"
     container_name: docusaurus-dev
     ports:
       - "80:80"
@@ -25,7 +25,7 @@ services:
       context: ./website
       dockerfile: ../Dockerfile.production
       args:
-        DOCUSAURUS_VERSION: "3.9.2"
+        DOCUSAURUS_VERSION: "3.10.2"
     container_name: docusaurus-prod
     ports:
       - "80:80"

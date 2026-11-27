@@ -3,20 +3,18 @@ import Layout from '@theme-original/Layout';
 import CookieConsentBanner from '../components/CookieConsent';
 import Head from '@docusaurus/Head';
 import {useLocation} from '@docusaurus/router';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 export default function LayoutWithCookieConsent(props) {
   const location = useLocation();
-  
-  // Remove query strings from canonical URL
-  const canonicalUrl = `https://blog.justcloud.pl${location.pathname}`;
-  const hasQueryString = location.search && location.search.length > 0;
+  const searchPath = useBaseUrl('/search');
+  const isSearchPage = location.pathname.replace(/\/$/, '') === searchPath;
 
   return (
     <>
-      {hasQueryString && (
+      {isSearchPage && (
         <Head>
-          <link rel="canonical" href={canonicalUrl} />
-          <meta name="robots" content="noindex, nofollow" />
+          <meta name="robots" content="noindex, follow" />
         </Head>
       )}
       <Layout {...props} />

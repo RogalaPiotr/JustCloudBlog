@@ -4,6 +4,8 @@ title: "Azure Storage Explorer - review"
 description: "Recenzja Azure Storage Explorer - darmowego narzędzia do zarządzania kontami Azure Storage. Jak połączyć się z Azure, przeglądać kontenery oraz przenosić pliki VHD do chmury."
 authors: [progala]
 date: "2014-11-06"
+last_update:
+  date: "2026-01-02T22:50:58+01:00"
 tags:
   - "Microsoft Azure"
   - "Azure Storage Explorer"

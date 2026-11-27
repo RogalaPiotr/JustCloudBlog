@@ -95,6 +95,9 @@ export default function BlogListPageWrapper(props) {
           "height": 630
         },
         "datePublished": post.date,
+        "dateModified": post.lastUpdatedAt != null
+          ? new Date(post.lastUpdatedAt).toISOString()
+          : undefined,
         "author": {
           "@type": "Person",
           "name": post.authors?.[0]?.name || "Piotr Rogala",

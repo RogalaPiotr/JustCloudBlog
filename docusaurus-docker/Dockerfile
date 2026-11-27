@@ -4,11 +4,11 @@ FROM node:20-alpine
 
 # Image metadata
 LABEL maintainer="JustCloud"
-LABEL description="Docusaurus 3.9 container with auto-setup"
-LABEL version="3.9"
+LABEL description="Docusaurus 3.10 container with auto-setup"
+LABEL version="3.10"
 
 # Build arguments - allow easy version updates
-ARG DOCUSAURUS_VERSION=3.9.2
+ARG DOCUSAURUS_VERSION=3.10.2
 ARG NODE_ENV=production
 
 # Environment variables

@@ -1,7 +1,7 @@
 # PowerShell script to build the Docusaurus Docker image
 param(
     [Parameter(Mandatory=$false)]
-    [string]$Version = "3.9.2",
+    [string]$Version = "3.10.2",
 
     [Parameter(Mandatory=$false)]
     [string]$ImageName = "docusaurus",
